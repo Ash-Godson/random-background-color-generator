@@ -25,11 +25,18 @@ const links = document.querySelectorAll('.nav-link');
 // highlight active link based on current page
 const currentPage = window.location.pathname;
 
-console.log(currentPage);
 
 links.forEach(link => {
-  if (currentPage.includes(link.getAttribute('href'))) {
+  const href = link.getAttribute('href');
+
+  if (
+    (currentPage === '/' && href.includes('index')) || // Home case on Netlify
+    currentPage.endsWith(href) ||                     // Direct HTML match
+    currentPage.endsWith(href.replace('.html', ''))   // Netlify clean URL
+  ) {
     link.classList.add('active');
+  } else {
+    link.classList.remove('active');
   }
 });
 
