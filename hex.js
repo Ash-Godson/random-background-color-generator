@@ -20,3 +20,14 @@ btn.addEventListener('click', function() {
 }
 )
 
+const links = document.querySelectorAll('.nav-link');
+
+// highlight active link based on current page
+const currentPage = window.location.pathname;
+
+links.forEach(link => {
+  if (currentPage.includes(link.getAttribute('href'))) {
+    link.classList.add('active');
+  }
+});
+

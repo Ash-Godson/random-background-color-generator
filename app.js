@@ -15,7 +15,7 @@ const i = 0;
 
 function getRandomNumber() {
     return Math.random();
-}
+};
 
 btn.addEventListener('click', function () {
 
@@ -27,4 +27,17 @@ btn.addEventListener('click', function () {
     document.body.style.backgroundColor = colors[randomNumber];
     color.textContent = colors[randomNumber];
     
-})
+});
+
+const links = document.querySelectorAll('.nav-link');
+
+// highlight active link based on current page
+const currentPage = window.location.pathname;
+
+links.forEach(link => {
+  if (currentPage.includes(link.getAttribute('href'))) {
+    link.classList.add('active');
+  }
+});
+
+
